@@ -90,6 +90,10 @@ public class PhotoDropper : MonoBehaviour
                     score++; 
                     UpdateScoreDisplay(); 
 
+                    // ★落とした瞬間にターンを切り替える
+                    currentPlayer = (currentPlayer == 1) ? 2 : 1;
+                    UpdateTurnDisplay();
+
                     Invoke("SpawnNextPhoto", 1.5f);
                 }
             }
@@ -108,12 +112,7 @@ public class PhotoDropper : MonoBehaviour
     {
         if (isGameOver) return; 
 
-        // ★ここでプレイヤーのターンを切り替える（1.5秒経過後）
-        if (score > 0) 
-        {
-            currentPlayer = (currentPlayer == 1) ? 2 : 1;
-            UpdateTurnDisplay();
-        }
+        // ★ここにあったターン切り替え処理は削除
 
         int randomIndex = Random.Range(0, photoPrefabs.Length);
         GameObject selectedPrefab = photoPrefabs[randomIndex];
@@ -154,10 +153,9 @@ public class PhotoDropper : MonoBehaviour
         {
             gameOverText.gameObject.SetActive(true);
             
-            // 落とした人(currentPlayer)の相手を勝者にする
-            int winner = (currentPlayer == 1) ? 2 : 1;
-            gameOverText.text = "player" + winner + " WIN";
-            gameOverText.color = (winner == 1) ? Color.red : Color.blue;
+            // ★すでにターンが相手に切り替わっているため、currentPlayerがそのまま勝者になる
+            gameOverText.text = "player" + currentPlayer + " WIN";
+            gameOverText.color = (currentPlayer == 1) ? Color.red : Color.blue;
         }
     }
 }
